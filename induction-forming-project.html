@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automated Induction Forming | Ibrahim Doruk Kızıloklu</title>
+    <meta name="description" content="MSc thesis integrating a robot-mounted SICK TriSpector 1060 laser-profile scanner with a KUKA KR 60-3 industrial arm for geometry-adaptive robotic induction forming.">
+    <link rel="canonical" href="https://ibrahimkiziloklu.github.io/portfolio/induction-forming-project.html">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; frame-src 'none'; connect-src 'self'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
+    <link rel="stylesheet" href="css/portfolio-styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header>
+        <div class="container">
+            <nav aria-label="Main navigation">
+                <div class="logo"><a href="index.html">IK</a></div>
+                <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+                    <span class="nav-toggle-bar" aria-hidden="true"></span>
+                    <span class="nav-toggle-bar" aria-hidden="true"></span>
+                    <span class="nav-toggle-bar" aria-hidden="true"></span>
+                </button>
+                <ul class="nav-links" id="primary-nav">
+                    <li><a href="index.html#projects">Project timeline</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <section class="project-header indu-project-header">
+            <div class="container">
+                <p class="indu-eyebrow"><span class="indu-eyebrow-mark" aria-hidden="true"></span>MSc Thesis · Aalborg University <span aria-hidden="true">/</span> Industrial Robotics</p>
+                <h1>3D Scanning &amp; Robotic Path Planning for Automated Induction Forming</h1>
+                <p class="indu-hero-summary">Developed a calibrated scan-to-path workflow linking a robot-mounted SICK TriSpector 1060 laser scanner with a KUKA KR 60-3 industrial arm to reconstruct deforming S355 steel plates and generate surface-following induction-coil trajectories.</p>
+                <p class="indu-hero-meta">Aalborg University · Robotics MSc (Spring 2026) · Supervisor: Prof. Morten Kristiansen</p>
+                <a href="#cell-overview" class="btn indu-hero-cta">Explore the system <span aria-hidden="true">↓</span></a>
+            </div>
+        </section>
+
+        <section class="indu-overview-section" id="cell-overview" aria-labelledby="cell-overview-title">
+            <div class="container">
+                <div class="indu-section-heading">
+                    <div>
+                        <p class="indu-section-kicker">01 <span aria-hidden="true">/</span> Experimental setup</p>
+                        <h2 id="cell-overview-title">Laboratory cell &amp; key results</h2>
+                    </div>
+                    <p>Built on the Aalborg University induction-forming cell to evaluate real laser-profile measurements across a progressive bending sequence.</p>
+                </div>
+
+                <figure class="indu-hero-figure">
+                    <img src="images/projects/induction_forming/experimental-cell.jpg" alt="Experimental robotic induction-forming cell showing the KUKA KR 60-3 robot arm, eye-in-hand SICK TriSpector 1060 3D scanner, induction heating coil, cantilever-clamped S355 steel specimen, and infrared camera" class="gallery-img" fetchpriority="high">
+                    <figcaption>KUKA KR 60-3 robot (KRC4, KSS 8.5.6) equipped with an eye-in-hand SICK TriSpector 1060 laser-profile scanner and a liquid-cooled ~32 mm circular ferrite focusing inductor powered by a 10 kW Dawell DHI-120-HD heater (~23.3 kHz, Constant Power 100%). The cantilever-clamped 370 × 245 × 5 mm S355 steel plate is monitored alongside an infrared camera.</figcaption>
+                </figure>
+
+                <div class="indu-stats-grid">
+                    <article class="indu-stat-card">
+                        <p class="indu-stat-value">0.058–0.192 mm</p>
+                        <p class="indu-stat-label">Hand–eye withheld plane RMS across two calibration tests (both pass &lt; 0.5 mm criterion).</p>
+                    </article>
+                    <article class="indu-stat-card">
+                        <p class="indu-stat-value">0.11° → 22.54°</p>
+                        <p class="indu-stat-label">Measured relative bend progression across 12 scans (2.40M valid range points).</p>
+                    </article>
+                    <article class="indu-stat-card">
+                        <p class="indu-stat-value">0.093–0.134 mm</p>
+                        <p class="indu-stat-label">Max local plane-fit RMS across supported path knots (&lt; 0.5 mm rejection limit).</p>
+                    </article>
+                    <article class="indu-stat-card">
+                        <p class="indu-stat-value">60 poses / scan</p>
+                        <p class="indu-stat-label">33 locally fitted (5 mm normal offset) + 27 flagged tangent extensions (305 mm span).</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="indu-details-section" aria-labelledby="indu-details-title">
+            <div class="container">
+                <div class="indu-section-heading">
+                    <div>
+                        <p class="indu-section-kicker">02 <span aria-hidden="true">/</span> System workflow</p>
+                        <h2 id="indu-details-title">Geometry-adaptive engineering methodology</h2>
+                    </div>
+                    <p>Each heating pass permanently deforms the steel plate, so repeating a trajectory defined on the original flat plate alters coil-to-surface gap and tilt—changing electromagnetic coupling. Replanning from the current measured surface preserves the nominal 5 mm normal offset and parallel coil alignment.</p>
+                </div>
+
+                <div class="indu-fact-grid">
+                    <article class="indu-fact-card">
+                        <span class="indu-fact-number" aria-hidden="true">01</span>
+                        <p class="indu-fact-label">Hand–eye calibration</p>
+                        <h3>Profile-to-plane SE(3) registration</h3>
+                        <p>Estimated the rigid scanner-to-flange transform over 9 stationary robot poses (6 fitting, 3 withheld validation) using robust plane-distance minimization. Test 2 achieved 0.071 mm fit / 0.058 mm validation RMS; Test 3 achieved 0.248 mm fit / 0.192 mm validation RMS.</p>
+                    </article>
+                    <article class="indu-fact-card">
+                        <span class="indu-fact-number" aria-hidden="true">02</span>
+                        <p class="indu-fact-label">Surface reconstruction &amp; bend assessment</p>
+                        <h3>Deformation separated from rigid tilt</h3>
+                        <p>Decoded packed-PNG laser profiles (370 × 584 samples at 50 mm/s, 1 mm/profile pitch), excluding zero-range dropouts without interpolation. Two-region robust plane fitting isolated relative bending (0.11° to 22.54°) from rigid fixture tilt with ≤ 0.038° cross-method difference.</p>
+                    </article>
+                    <article class="indu-fact-card">
+                        <span class="indu-fact-number" aria-hidden="true">03</span>
+                        <p class="indu-fact-label">Surface-following path planning</p>
+                        <h3>Local normal-offset TCP generation</h3>
+                        <p>Local least-squares height-plane fits (6 mm radius, ≥ 12 points) along the transverse heating stripe (X = 200 mm) define q<sub>i</sub> = p<sub>i</sub> + 5 mm · n<sub>i</sub> and right-handed orientation [t<sub>i</sub>, n<sub>i</sub> × t<sub>i</sub>, n<sub>i</sub>], mapped to KUKA (X, Y, Z, A, B, C) poses with 50 mm normal approach/retract lifts and explicit rejection of unsupported patches.</p>
+                    </article>
+                    <article class="indu-fact-card">
+                        <span class="indu-fact-number" aria-hidden="true">04</span>
+                        <p class="indu-fact-label">Robot communication &amp; decision logic</p>
+                        <h3>KRC4 EthernetKRL &amp; Rerun inspection</h3>
+                        <p>Connected the Python <code>surface_control</code> pipeline directly to the KRC4 controller over EthernetKRL XML (with FTP scan transfer and SOPAS configuration), paired with bounded HEAT / RESCAN / ACCEPT / HOLD cycle decisions and Rerun 3D playback.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="indu-results-section" id="visual-results" aria-labelledby="visual-results-title">
+            <div class="container">
+                <div class="indu-section-heading">
+                    <div>
+                        <p class="indu-section-kicker">03 <span aria-hidden="true">/</span> Visual results</p>
+                        <h2 id="visual-results-title">3D surface reconstructions &amp; path evaluation</h2>
+                    </div>
+                    <p>Direct Rerun 3D captures and quantitative diagnostics from the 12-scan S355 forming sequence. Click any figure to enlarge.</p>
+                </div>
+
+                <div class="indu-figure-grid">
+                    <figure class="indu-figure-card">
+                        <div class="indu-figure-media">
+                            <img src="images/projects/induction_forming/path-scan-01.png" alt="Rerun 3D point cloud and 60-pose toolpath for Scan 01 showing the nearly flat initial plate at 0.11 degrees relative bend" class="gallery-img" loading="lazy">
+                        </div>
+                        <figcaption><strong>Scan 01 — Initial plate (0.11° relative bend)</strong>Direct Rerun 3D view showing all valid cloud returns, 33 measured-interior TCP poses (orange), 27 tangent continuations (purple, 30 mm leads), and 50 mm normal lifts (cyan).</figcaption>
+                    </figure>
+
+                    <figure class="indu-figure-card">
+                        <div class="indu-figure-media">
+                            <img src="images/projects/induction_forming/path-scan-12.png" alt="Rerun 3D point cloud and 60-pose toolpath for Scan 12 showing the deformed steel plate at 22.54 degrees relative bend" class="gallery-img" loading="lazy">
+                        </div>
+                        <figcaption><strong>Scan 12 — Formed plate (22.54° relative bend)</strong>Standardized 60-pose, 305 mm path adapted directly to the deformed plate surface after supervised heating stages (2.5 mm/s heating speed, cooled to ≤ 50 °C between passes).</figcaption>
+                    </figure>
+                </div>
+
+                <div class="indu-figure-grid">
+                    <figure class="indu-figure-card">
+                        <div class="indu-figure-media">
+                            <img src="images/projects/induction_forming/tool-pose-detail.png" alt="Close-up Rerun 3D view of local plane fit, 5 mm normal offset TCP, yellow coil ring, and RGB orientation frame on Scan 12" class="gallery-img" loading="lazy">
+                        </div>
+                        <figcaption><strong>Local tool-pose construction on Scan 12</strong>Close-up Rerun 3D capture of the local 6 mm plane fit (p<sub>i</sub>), 5 mm normal-offset coil TCP (q<sub>i</sub>), and orthogonal orientation triad (red travel tangent, green transverse axis, blue outward surface normal).</figcaption>
+                    </figure>
+
+                    <figure class="indu-figure-card">
+                        <div class="indu-figure-media indu-figure-media--light">
+                            <img src="images/projects/induction_forming/metrics-summary.png" alt="Four-panel quantitative chart showing bend angle with sensitivity bars, maximum local fit residual RMS, TCP polyline length, and raw range-image validity across all 12 scans" class="gallery-img" loading="lazy">
+                        </div>
+                        <figcaption><strong>Twelve-scan quantitative diagnostics</strong>Bend-angle progression with D<sub>y</sub> ± 10% spacing sensitivity, maximum local fit RMS (0.093–0.134 mm vs. 0.5 mm rejection limit), full TCP polyline length (305.015–305.230 mm), and raw range-image validity.</figcaption>
+                    </figure>
+                </div>
+
+                <figure class="indu-figure-card indu-figure-card--wide">
+                    <div class="indu-figure-media indu-figure-media--light">
+                        <img src="images/projects/induction_forming/twelve-scan-progression.png" alt="Grid of all 12 reconstructed S355 steel plate point clouds with fitted surfaces and 60-pose transverse paths progressing from 0.11 to 22.54 degrees" class="gallery-img" loading="lazy">
+                    </div>
+                    <figcaption><strong>Complete 12-scan forming sequence (0.11° to 22.54°)</strong>Reconstructed S355 top surfaces (2,395,042 total valid points) with consistent 370 × 245 × 5 mm reference axes and 60-pose transverse paths.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="indu-scope-section" aria-labelledby="indu-scope-title">
+            <div class="container">
+                <div class="indu-scope-note">
+                    <h2 id="indu-scope-title">Engineering scope &amp; demonstrated boundary</h2>
+                    <p>Physical hand–eye calibration, KRC4 EthernetKRL communication, surface acquisition, geometric bend estimation, and path planning were integrated and used to support supervised induction-forming tests. The standardized 12-scan, 60-pose trajectories were evaluated offline; independent on-robot clearance metrology during heated motion, inverse thermal-deformation control, and an unattended closed-loop scan–heat–cool–rescan cycle represent the next development steps.</p>
+                </div>
+
+                <div class="tech-list indu-tech-list">
+                    <span class="tech-tag">KUKA KR 60-3 / KRC4</span>
+                    <span class="tech-tag">SICK TriSpector 1060</span>
+                    <span class="tech-tag">Hand–Eye Calibration</span>
+                    <span class="tech-tag">3D Point Clouds</span>
+                    <span class="tech-tag">Path Planning</span>
+                    <span class="tech-tag">EthernetKRL</span>
+                    <span class="tech-tag">Python / NumPy / Open3D</span>
+                    <span class="tech-tag">Rerun 3D</span>
+                    <span class="tech-tag">Induction Forming</span>
+                </div>
+
+                <div class="indu-back-link">
+                    <a href="index.html#projects" class="btn">Back to projects</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="imageModal" class="modal" role="dialog" aria-modal="true" aria-label="Enlarged gallery image">
+        <button class="close" type="button" aria-label="Close image">&times;</button>
+        <img class="modal-content" id="modalImg" alt="">
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Ibrahim Doruk Kızıloklu. All Rights Reserved.</p>
+            <a href="index.html" class="back-link">Back to Home</a>
+        </div>
+    </footer>
+
+    <script src="js/nav.js" defer></script>
+    <script src="js/project-modal.js" defer></script>
+</body>
+</html>
