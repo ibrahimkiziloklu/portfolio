@@ -744,6 +744,15 @@ footer {
     object-fit: contain;
 }
 
+.agri-cad-media--photo {
+    padding: 0;
+    background: #102019;
+}
+
+.agri-cad-media--photo img {
+    object-fit: cover;
+}
+
 .agri-cad-caption {
     padding: 20px 22px 22px;
     background: #f8faf7;
