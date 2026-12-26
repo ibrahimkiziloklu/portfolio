@@ -742,6 +742,16 @@ footer {
     width: 100%;
     height: 100%;
     object-fit: contain;
+    transition: transform 0.25s ease;
+}
+
+.agri-cad-media img.gallery-img {
+    cursor: zoom-in;
+}
+
+.agri-cad-media img.gallery-img:hover,
+.agri-cad-media img.gallery-img:focus-visible {
+    transform: scale(1.02);
 }
 
 .agri-cad-media--photo {
@@ -751,6 +761,20 @@ footer {
 
 .agri-cad-media--photo img {
     object-fit: cover;
+}
+
+.nav-links .nav-cv-link {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 4px;
+    background: var(--accent-color, #c76d36);
+    color: #fff;
+    font-weight: 600;
+}
+
+.nav-links .nav-cv-link:hover,
+.nav-links .nav-cv-link:focus-visible {
+    opacity: 0.9;
 }
 
 .agri-cad-caption {
