@@ -17,7 +17,7 @@ Hi there! I'm Ibrahim, a Robotics Engineer.
 
 ### 🔭 Current Projects
 
-- Automated induction forming with 3D laser scanning and surface-following robotic path planning (MSc Thesis, Aalborg University)
+- Robotic induction forming with 3D laser scanning and surface-following path planning
 - Five-Bar Parallel Arm Robot for biomedical applications
 - Exoskeleton systems for rehabilitation and sports injury recovery
 - Underwater biomimetic robotics with dolphin-inspired locomotion
